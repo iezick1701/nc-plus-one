@@ -44,3 +44,18 @@ resource "aws_vpc_security_group_egress_rule" "allow_ssh_egress" {
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
+ 
+resource "aws_security_group" "allow_http" {
+  name        = "allow-http"
+  description = "Allow http inbound traffic"
+  vpc_id      = data.aws_vpc.default.id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "allow_http_ingress" {
+  security_group_id = aws_security_group.allow_http.id
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 8000
+  to_port           = 8000
+  ip_protocol       = "tcp"
+}
+
